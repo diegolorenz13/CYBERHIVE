@@ -1,0 +1,6 @@
+{
+  "name": "Cyber Hive",
+  "description": "Gestione semplice, professionale e intelligente degli apiari e delle arnie",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,130 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasValidTimestamps() {
+      return (!('createdAt' in request.resource.data) || request.resource.data.createdAt is timestamp) &&
+             (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is timestamp);
+    }
+
+    function isValidApiary(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+             (!('zone' in data) || data.zone is string) &&
+             (!('location' in data) || data.location is string) &&
+             (!('foragingRadiusKm' in data) || data.foragingRadiusKm is number) &&
+             (!('latitude' in data) || data.latitude is number) &&
+             (!('longitude' in data) || data.longitude is number) &&
+             hasValidTimestamps();
+    }
+
+    function isValidHive(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             data.name is string && data.name.size() > 0 &&
+             (!('apiaryId' in data) || data.apiaryId is string) &&
+             (!('code' in data) || data.code is string) &&
+             (!('status' in data) || data.status is string) &&
+             (!('healthScore' in data) || data.healthScore is int) &&
+             hasValidTimestamps();
+    }
+
+    function isValidInspection(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             (!('hiveId' in data) || data.hiveId is string) &&
+             (!('notes' in data) || data.notes is string) &&
+             hasValidTimestamps();
+    }
+
+    function isValidTreatment(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             (!('hiveId' in data) || data.hiveId is string) &&
+             (!('product' in data) || data.product is string) &&
+             hasValidTimestamps();
+    }
+
+    function isValidHarvest(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             (!('honeyType' in data) || data.honeyType is string) &&
+             (!('weightKg' in data) || data.weightKg is number) &&
+             hasValidTimestamps();
+    }
+
+    function isValidTask(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             data.title is string && data.title.size() > 0 &&
+             hasValidTimestamps();
+    }
+
+    function isValidDiary(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             data.title is string && data.title.size() > 0 &&
+             hasValidTimestamps();
+    }
+
+    function isValidInventory(userId) {
+      let data = request.resource.data;
+      return data.userId == userId &&
+             data.name is string && data.name.size() > 0 &&
+             hasValidTimestamps();
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /apiaries/{apiaryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidApiary(userId);
+      }
+
+      match /hives/{hiveId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidHive(userId);
+      }
+
+      match /inspections/{inspectionId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidInspection(userId);
+      }
+
+      match /treatments/{treatmentId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTreatment(userId);
+      }
+
+      match /harvests/{harvestId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidHarvest(userId);
+      }
+
+      match /tasks/{taskId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTask(userId);
+      }
+
+      match /diary/{diaryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidDiary(userId);
+      }
+
+      match /inventory/{inventoryId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidInventory(userId);
+      }
+    }
+  }
+}

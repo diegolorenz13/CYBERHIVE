@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-cyberhiv-61e1c58a-f3ad-43c9-b3e9-933ddc95f777</string>
+    <string name="recaptcha_site_key" translatable="false">6LdFQxAuAAAAAI0cFhpvX1zLiujfV31ManbBBzw3</string>
+</resources>

@@ -1,0 +1,196 @@
+{
+  "entities": {
+    "Apiary": {
+      "title": "Apiary",
+      "description": "Represents an apiary location where bee hives are installed.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "zone": { "type": "string" },
+        "location": { "type": "string" },
+        "foragingRadiusKm": { "type": "number" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name"]
+    },
+    "Hive": {
+      "title": "Hive",
+      "description": "Represents an individual beehive colony within an apiary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "apiaryId": { "type": "string" },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "queenColor": { "type": "string" },
+        "queenYear": { "type": "integer" },
+        "queenBreed": { "type": "string" },
+        "honeySupersCount": { "type": "integer" },
+        "healthScore": { "type": "integer" },
+        "status": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "apiaryId", "name"]
+    },
+    "Inspection": {
+      "title": "Inspection",
+      "description": "Field inspection report recorded for a beehive.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "hiveId": { "type": "string" },
+        "date": { "type": "string" },
+        "queenSeen": { "type": "boolean" },
+        "eggsSeen": { "type": "boolean" },
+        "larvaeSeen": { "type": "boolean" },
+        "honeyFrames": { "type": "integer" },
+        "pollenFrames": { "type": "integer" },
+        "broodFrames": { "type": "integer" },
+        "temperament": { "type": "string" },
+        "diseaseSuspected": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "hiveId", "date"]
+    },
+    "Treatment": {
+      "title": "Treatment",
+      "description": "Veterinary or sanitization treatment applied to a beehive.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "hiveId": { "type": "string" },
+        "product": { "type": "string" },
+        "activeIngredient": { "type": "string" },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "dosage": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "hiveId", "product"]
+    },
+    "Harvest": {
+      "title": "Harvest",
+      "description": "Honey extraction harvest record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "apiaryId": { "type": "string" },
+        "hiveId": { "type": "string" },
+        "date": { "type": "string" },
+        "honeyType": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "supersHarvested": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "honeyType", "weightKg"]
+    },
+    "CalendarTask": {
+      "title": "CalendarTask",
+      "description": "Scheduled apicultural task or calendar reminder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "priority": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "hiveId": { "type": "string" },
+        "apiaryId": { "type": "string" },
+        "taskType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "dueDate"]
+    },
+    "DiaryEntry": {
+      "title": "DiaryEntry",
+      "description": "Field journal and beekeeping notes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "category": { "type": "string" },
+        "weatherNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "date"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Beekeeping equipment or consumable stock item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string" },
+        "location": { "type": "string" },
+        "minimumThreshold": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "quantity"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/apiaries/{apiaryId}": {
+      "schema": { "$ref": "#/entities/Apiary" },
+      "description": "User apiary installations"
+    },
+    "/users/{userId}/hives/{hiveId}": {
+      "schema": { "$ref": "#/entities/Hive" },
+      "description": "User hives colonies"
+    },
+    "/users/{userId}/inspections/{inspectionId}": {
+      "schema": { "$ref": "#/entities/Inspection" },
+      "description": "User hive inspections"
+    },
+    "/users/{userId}/treatments/{treatmentId}": {
+      "schema": { "$ref": "#/entities/Treatment" },
+      "description": "User treatments"
+    },
+    "/users/{userId}/harvests/{harvestId}": {
+      "schema": { "$ref": "#/entities/Harvest" },
+      "description": "User honey harvests"
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CalendarTask" },
+      "description": "User scheduled tasks"
+    },
+    "/users/{userId}/diary/{diaryId}": {
+      "schema": { "$ref": "#/entities/DiaryEntry" },
+      "description": "User diary notes"
+    },
+    "/users/{userId}/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "User warehouse inventory"
+    }
+  }
+}
